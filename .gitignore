@@ -1,0 +1,6 @@
+.env
+results*.jsonl
+analysis/
+analysis_mock/
+__pycache__/
+*.pyc

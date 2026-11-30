@@ -1,0 +1,78 @@
+{
+  "base_url": "https://chat.tamu.ai/api",
+  "prize": 100,
+  "endowment": 100,
+  "temperature": 1.0,
+  "max_tokens_direct": 8192,
+  "max_tokens_cot": 16384,
+  "timeout_s": 240,
+  "max_attempts": 4,
+  "seed": 631,
+  "models": {
+    "gpt": {
+      "name": "protected.gpt-5-mini",
+      "stream": true,
+      "price_in_per_m": 0.25,
+      "price_out_per_m": 2.0
+    },
+    "claude": {
+      "name": "protected.Claude-Haiku-4.5",
+      "stream": true,
+      "price_in_per_m": 1.0,
+      "price_out_per_m": 5.0
+    },
+    "gemini": {
+      "name": "protected.gemini-2.5-flash",
+      "stream": true,
+      "price_in_per_m": 0.3,
+      "price_out_per_m": 2.5
+    }
+  },
+  "parts": {
+    "A": {
+      "game": "tullock",
+      "n_values": [
+        2,
+        4,
+        8
+      ],
+      "samples_per_cell": 50
+    },
+    "B": {
+      "game": "allpay",
+      "n_values": [
+        2
+      ],
+      "samples_per_cell": 100
+    },
+    "C": {
+      "game": "prize",
+      "n_values": [
+        4
+      ],
+      "arms": [
+        "100-0-0-0",
+        "70-30-0-0",
+        "50-30-20-0"
+      ],
+      "samples_per_cell": 50,
+      "cost_lo": 0.5,
+      "cost_hi": 1.5
+    },
+    "D": {
+      "game": "designer",
+      "n_values": [
+        4
+      ],
+      "samples_per_cell": 20,
+      "purse": 100
+    }
+  },
+  "daily_budget_usd": 15.0,
+  "extra_body": {
+    "cache": {
+      "no-cache": true,
+      "no-store": true
+    }
+  }
+}
